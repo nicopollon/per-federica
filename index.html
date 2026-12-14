@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Per Federica</title>
+<meta name="description" content="Una cosa per te. Aprila con calma.">
+<meta property="og:title" content="Per Federica">
+<meta property="og:description" content="Una cosa per te. Aprila con calma.">
+<meta property="og:image" content="https://nicopollon.github.io/per-federica/img/anteprima.jpg">
+<meta property="og:url" content="https://nicopollon.github.io/per-federica/">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#161a33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Caveat:wght@500;700&family=DM+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --notte:#161a33; --notte2:#232852; --crema:#fff6ec; --carta:#fbeedd;
+  --rosa:#e9a2ab; --rosa2:#f6d3d6; --oro:#d9a441; --inchiostro:#2b2540; --grigio:#7a7393;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--inchiostro);background:var(--crema);overflow-x:hidden;line-height:1.55}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.mano{font-family:Caveat,cursive}
+.wrap{width:min(560px,100%);margin:0 auto;padding:0 24px}
+section{position:relative}
+
+/* comparsa a scorrimento */
+.entra{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.entra.visto{opacity:1;transform:none}
+.entra.d1{transition-delay:.12s}.entra.d2{transition-delay:.24s}.entra.d3{transition-delay:.36s}
+
+/* ---------- copertina ---------- */
+.copertina{min-height:100svh;background:radial-gradient(120% 80% at 50% 0%,#2e3570 0%,var(--notte) 60%);color:var(--crema);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;padding:48px 24px}
+#stelle{position:absolute;inset:0;width:100%;height:100%}
+.copertina > *:not(#stelle){position:relative}
+.copertina .sopra{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--rosa2);opacity:.85}
+.copertina h1{font-size:clamp(56px,17vw,104px);margin:12px 0 4px;font-style:italic;font-weight:400}
+.copertina p{max-width:330px;color:#d9d6ee;font-size:17px;margin-top:14px}
+.scendi{margin-top:44px;display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--rosa2);font-size:14px;text-decoration:none}
+.scendi span{width:28px;height:44px;border:2px solid currentColor;border-radius:16px;position:relative}
+.scendi span::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:2px;background:currentColor;transform:translateX(-50%);animation:rotella 1.8s infinite}
+@keyframes rotella{0%{opacity:0;top:6px}30%{opacity:1}80%{opacity:0;top:22px}100%{opacity:0}}
+
+/* ---------- capitoli ---------- */
+.capitolo{padding:96px 0 40px}
+.tappa{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grigio);font-weight:600}
+.tappa b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--inchiostro);color:var(--crema);font-size:12px;letter-spacing:0}
+.capitolo h2{font-size:clamp(34px,9vw,46px);margin:16px 0 14px}
+.capitolo p.testo{font-size:18px;color:#4b4563}
+.quadro{border-radius:var(--r);overflow:hidden;box-shadow:0 24px 60px -24px rgba(43,37,64,.45);margin-top:28px;background:#ddd}
+.quadro img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.didascalia{font-family:Caveat,cursive;font-size:26px;color:var(--grigio);text-align:center;margin-top:12px}
+
+/* lontani */
+.coppia{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.coppia figure{border-radius:16px;overflow:hidden;position:relative;box-shadow:0 18px 40px -22px rgba(43,37,64,.5)}
+.coppia img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.coppia figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,246,236,.92);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.distanza{margin-top:26px;display:flex;align-items:center;gap:14px}
+.distanza .linea{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--rosa) 0 8px,transparent 8px 16px)}
+.distanza .km{font-family:"DM Mono",monospace;font-size:22px;color:var(--inchiostro)}
+.distanza .punto{width:12px;height:12px;border-radius:50%;background:var(--rosa)}
+
+/* ---------- carta d'imbarco ---------- */
+.imbarco{margin-top:30px;background:#fff;border-radius:22px;box-shadow:0 30px 70px -30px rgba(43,37,64,.55);overflow:hidden;position:relative}
+.imbarco .testa{background:var(--notte);color:var(--crema);padding:16px 22px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.imbarco .testa svg{width:22px;height:22px}
+.rotta{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:24px 22px 10px;gap:8px}
+.rotta .citta{font-size:12px;color:var(--grigio);letter-spacing:.1em;text-transform:uppercase}
+.rotta .codice{font-family:"DM Mono",monospace;font-size:42px;line-height:1;color:var(--inchiostro)}
+.rotta .dx{text-align:right}
+.rotta .mezzo{color:var(--rosa);width:44px}
+.tabellone{display:inline-flex;gap:3px}
+.tabellone i{font-style:normal;display:inline-grid;place-items:center;width:.82em;height:1.12em;background:var(--notte);color:var(--crema);border-radius:5px;font-size:34px;position:relative}
+.tabellone i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.5)}
+.campi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px 22px 22px}
+.campi small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grigio)}
+.campi strong{font-family:"DM Mono",monospace;font-weight:500;font-size:16px}
+.strappo{border-top:2px dashed #e6dfd3;position:relative;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
+.strappo::before,.strappo::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--crema)}
+.strappo::before{left:-12px}.strappo::after{right:-12px}
+.codicebarre{height:38px;flex:1;margin-right:16px;background:repeating-linear-gradient(90deg,var(--inchiostro) 0 2px,transparent 2px 4px,var(--inchiostro) 4px 5px,transparent 5px 9px,var(--inchiostro) 9px 12px,transparent 12px 14px)}
+.strappo .posti{font-family:"DM Mono",monospace;font-size:14px;text-align:right}
+
+/* ---------- volo (sezione fissa) ---------- */
+.volo{height:320vh;background:linear-gradient(180deg,var(--crema) 0%,#cfe0f5 18%,#a9c6ec 60%,#f3c9cf 100%)}
+.volo .fisso{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.volo .titolo{position:absolute;top:max(36px,env(safe-area-inset-top));left:0;right:0;text-align:center;padding:0 24px;z-index:3}
+.volo .titolo h2{font-size:clamp(28px,7.5vw,40px)}
+.volo .titolo p{color:#4b4563;font-size:16px;margin-top:6px;min-height:1.6em;transition:opacity .4s}
+.volo svg.mappa{position:absolute;inset:0;width:100%;height:100%}
+.nuvola{position:absolute;background:#fff;border-radius:999px;opacity:.85;filter:blur(1px)}
+.nuvola::before,.nuvola::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.nuvola::before{width:55%;height:160%;left:14%;bottom:20%}
+.nuvola::after{width:40%;height:120%;right:12%;bottom:30%}
+.etichetta{font-family:"DM Mono",monospace;font-size:13px;fill:var(--inchiostro)}
+
+/* ---------- indizi ---------- */
+.indizi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.indizio{perspective:900px;aspect-ratio:1/1.05;cursor:pointer;border:0;background:none;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.indizio .giro{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.indizio.aperto .giro{transform:rotateY(180deg)}
+.indizio .faccia{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.indizio .fronte{background:var(--notte);color:var(--crema);box-shadow:0 16px 36px -18px rgba(22,26,51,.8)}
+.indizio .fronte .n{font-family:Fraunces,serif;font-size:44px;font-style:italic;color:var(--rosa2)}
+.indizio .fronte small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-top:6px}
+.indizio .retro{background:#fff;transform:rotateY(180deg);box-shadow:0 16px 36px -20px rgba(43,37,64,.5)}
+.indizio .retro .em{font-size:38px;line-height:1}
+.indizio .retro p{font-size:15px;margin-top:10px;line-height:1.35;font-weight:500}
+.conta{margin-top:18px;text-align:center;color:var(--grigio);font-size:15px;min-height:24px}
+
+/* ---------- busta ---------- */
+.capitolo.busta-cap{padding-bottom:120px}
+.palco{margin-top:36px;display:flex;flex-direction:column;align-items:center}
+.busta{position:relative;width:min(340px,86vw);aspect-ratio:1.45/1;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;background:none;transition:transform .3s}
+.busta:not(.aperta):hover{transform:translateY(-3px) rotate(-1deg)}
+.busta .dietro{position:absolute;inset:0;background:#e7b9a3;border-radius:10px}
+.busta .davanti{position:absolute;inset:0;border-radius:10px;z-index:3;
+  background:
+   linear-gradient(to top right,#f1cbb7 49.6%,transparent 50%) left bottom/50% 100% no-repeat,
+   linear-gradient(to top left,#f1cbb7 49.6%,transparent 50%) right bottom/50% 100% no-repeat,
+   linear-gradient(#edc3ae,#edc3ae) bottom/100% 52% no-repeat;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.05))}
+.busta .lembo{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:top;transition:transform .7s cubic-bezier(.5,0,.3,1),z-index 0s .35s;
+  background:linear-gradient(to bottom,#e9b49c,#e3a88f);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0}
+.busta.aperta .lembo{transform:rotateX(180deg);z-index:1}
+.busta .sigillo{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:5;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d65c6b,#a8283a);box-shadow:0 4px 10px rgba(120,20,30,.35),inset 0 -3px 6px rgba(0,0,0,.25);display:grid;place-items:center;color:#ffd9dd;font-family:Fraunces,serif;font-style:italic;font-size:26px;transition:opacity .3s}
+.busta.aperta .sigillo{opacity:0}
+.busta .biglietto{position:absolute;left:6%;right:6%;top:8%;height:84%;z-index:2;background:var(--carta);border-radius:8px;transition:transform .9s cubic-bezier(.3,1.2,.4,1) .45s;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.busta.aperta .biglietto{transform:translateY(-58%)}
+.busta-hint{margin-top:22px;font-family:Caveat,cursive;font-size:26px;color:var(--grigio)}
+.busta.fuori{display:none}
+
+.regalo{display:none;width:min(380px,90vw);margin-top:8px}
+.regalo.su{display:block;animation:sale .8s cubic-bezier(.3,1.3,.4,1)}
+@keyframes sale{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}
+.foglio{position:relative;border-radius:18px;overflow:hidden;background:var(--carta);box-shadow:0 30px 70px -28px rgba(43,37,64,.6);aspect-ratio:3/4}
+.foglio .sotto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;
+  background:radial-gradient(90% 60% at 50% 30%,#fff 0%,var(--carta) 70%)}
+.sotto .sopra{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--grigio)}
+.sotto h3{font-size:clamp(46px,14vw,62px);font-style:italic;font-weight:400;margin:10px 0 2px;color:var(--inchiostro)}
+.sotto .e{font-family:Caveat,cursive;font-size:30px;color:var(--rosa)}
+.sotto h4{font-family:Fraunces,serif;font-size:clamp(30px,9vw,40px);font-weight:600;color:var(--inchiostro)}
+.sotto .date{margin-top:18px;font-family:"DM Mono",monospace;font-size:15px;background:var(--notte);color:var(--crema);padding:8px 14px;border-radius:999px}
+.sotto .torre{width:70px;margin-bottom:8px;color:var(--oro)}
+#gratta{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
+#gratta.via{opacity:0;pointer-events:none}
+.regalo .hint{text-align:center;margin-top:16px;font-family:Caveat,cursive;font-size:26px;color:var(--grigio);transition:opacity .4s}
+
+/* ---------- dopo la rivelazione ---------- */
+.dopo{display:none}
+.dopo.su{display:block}
+.notte{background:linear-gradient(180deg,var(--crema) 0,var(--notte) 140px,var(--notte) 100%);color:var(--crema)}
+.notte .capitolo p.testo{color:#cfcbe6}
+.notte .tappa{color:#a8a3c6}.notte .tappa b{background:var(--rosa2);color:var(--notte)}
+.notte .didascalia{color:#a8a3c6}
+.programma{margin-top:28px;display:grid;gap:10px}
+.giorno{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 16px}
+.giorno .g{font-family:"DM Mono",monospace;text-align:center;line-height:1.1}
+.giorno .g b{display:block;font-size:24px;color:var(--rosa2)}
+.giorno .g small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8a3c6}
+.giorno p{font-size:16px;color:#e7e4f6}
+.finale{text-align:center;padding:96px 0 120px}
+.finale h2{font-size:clamp(40px,11vw,58px);font-style:italic;font-weight:400}
+.finale .conto{display:flex;justify-content:center;gap:10px;margin:30px 0}
+.finale .conto div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 10px;min-width:72px}
+.finale .conto b{display:block;font-family:"DM Mono",monospace;font-size:30px;color:var(--crema)}
+.finale .conto small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8a3c6}
+.firma{font-family:Caveat,cursive;font-size:40px;color:var(--rosa2);margin-top:18px}
+.finale .personaggi{width:min(300px,76vw);margin:40px auto 0;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+#coriandoli{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+@media (prefers-reduced-motion:reduce){
+  .entra{opacity:1;transform:none;transition:none}
+  .scendi span::after{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ COPERTINA ============ -->
+<section class="copertina">
+  <canvas id="stelle" aria-hidden="true"></canvas>
+  <div class="sopra">Buon compleanno</div>
+  <h1>Federica</h1>
+  <p>Il regalo non è qui sopra. Sta alla fine della strada, e ci devi arrivare un passo alla volta.</p>
+  <a class="scendi" href="#lontani"><span></span>Scendi piano</a>
+</section>
+
+<!-- ============ 1. LONTANI ============ -->
+<section class="capitolo" id="lontani">
+  <div class="wrap">
+    <div class="tappa entra"><b>1</b>Oggi</div>
+    <h2 class="entra d1">Oggi siamo un po’ lontani.</h2>
+    <p class="testo entra d2">Tu sul Mar Rosso, io in Brasile: in mezzo un oceano intero. Il tuo compleanno me lo perdo, è vero. Però mi sono organizzato per farmi perdonare.</p>
+    <div class="coppia entra d3">
+      <figure><img src="img/lei-sharm.webp" alt="Federica sulla terrazza a Sharm" loading="lazy"><figcaption>Tu · Sharm</figcaption></figure>
+      <figure><img src="img/lui-brasile.webp" alt="Pasquale a Rio" loading="lazy"><figcaption>Io · Rio</figcaption></figure>
+    </div>
+    <div class="distanza entra"><span class="punto"></span><span class="linea"></span><span class="km"><span id="km">0</span> km</span><span class="linea"></span><span class="punto"></span></div>
+  </div>
+</section>
+
+<!-- ============ 2. CARTA D'IMBARCO ============ -->
+<section class="capitolo" id="imbarco">
+  <div class="wrap">
+    <div class="tappa entra"><b>2</b>Il regalo</div>
+    <h2 class="entra d1">Così ho prenotato una cosa.</h2>
+    <p class="testo entra d2">Due posti vicini, una data segnata. La destinazione per ora resta mia.</p>
+    <div class="imbarco entra d3">
+      <div class="testa"><span>Carta d’imbarco</span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+      <div class="rotta">
+        <div><div class="codice">NAP</div><div class="citta">Napoli</div></div>
+        <svg class="mezzo" viewBox="0 0 44 12" aria-hidden="true"><path d="M0 6h40" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/><path d="M38 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <div class="dx"><div class="codice"><span class="tabellone" id="tabellone"><i>?</i><i>?</i><i>?</i></span></div><div class="citta" id="cittaArrivo">Sorpresa</div></div>
+      </div>
+      <div class="campi">
+        <div><small>Partenza</small><strong>3 MAR</strong></div>
+        <div><small>Ritorno</small><strong>7 MAR</strong></div>
+        <div><small>Anno</small><strong>2027</strong></div>
+        <div><small>Passeggera</small><strong>FEDERICA</strong></div>
+        <div><small>Con</small><strong>PASQUALE</strong></div>
+        <div><small>Bagaglio</small><strong>TANTO</strong></div>
+      </div>
+      <div class="strappo"><div class="codicebarre"></div><div class="posti">POSTI<br>1A · 1B</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. IL VOLO ============ -->
+<section class="volo" id="volo">
+  <div class="fisso">
+    <div class="titolo">
+      <div class="tappa"><b>3</b>3 marzo</div>
+      <h2>Si parte da Napoli.</h2>
+      <p id="voloTesto">Allaccia la cintura e continua a scendere.</p>
+    </div>
+    <div class="nuvola" style="width:120px;height:34px;left:8%;top:30%"></div>
+    <div class="nuvola" style="width:160px;height:40px;right:-30px;top:46%"></div>
+    <div class="nuvola" style="width:100px;height:28px;left:20%;top:72%"></div>
+    <svg class="mappa" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path id="rotta" d="M90 700 C 40 560, 300 560, 250 430 S 90 300, 200 230 S 330 160, 300 150" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".9"/>
+      <path id="rottaFatta" d="M90 700 C 40 560, 300 560, 250 430 S 90 300, 200 230 S 330 160, 300 150" fill="none" stroke="#e9a2ab" stroke-width="4" stroke-linecap="round"/>
+      <!-- Vesuvio -->
+      <g transform="translate(60 712)"><path d="M-30 30 L10 -14 L22 -6 L34 -18 L74 30Z" fill="#7f86b8" opacity=".7"/><circle r="7" fill="#e9a2ab"/><circle r="12" fill="none" stroke="#e9a2ab" stroke-width="2" opacity=".6"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="2.4s" repeatCount="indefinite"/></circle><text class="etichetta" x="16" y="5">NAPOLI</text></g>
+      <!-- arrivo misterioso -->
+      <g id="arrivo" transform="translate(300 150)"><circle r="22" fill="#fff" opacity=".9"/><text x="0" y="8" text-anchor="middle" font-family="Fraunces,serif" font-size="24" fill="#2b2540">?</text></g>
+      <g id="aereo"><g transform="translate(-20 -20)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="scale(1.7) translate(0 0)" fill="#2b2540"/></g></g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ 4. INSIEME ============ -->
+<section class="capitolo" id="insieme">
+  <div class="wrap">
+    <div class="tappa entra"><b>4</b>Al gate</div>
+    <h2 class="entra d1">Poi torniamo tutti e due a casa.</h2>
+    <p class="testo entra d2">E il 3 marzo ci ritroviamo all’aeroporto di Napoli, con un trolley a testa (il tuo più pieno del mio, lo so già).</p>
+    <div class="quadro entra d3"><img src="img/insieme-aeroporto.webp" alt="Federica e Pasquale si abbracciano al gate" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ============ 5. INDIZI ============ -->
+<section class="capitolo" id="indizi">
+  <div class="wrap">
+    <div class="tappa entra"><b>5</b>Indovina</div>
+    <h2 class="entra d1">E dove andiamo?</h2>
+    <p class="testo entra d2">Prova a capirlo da sola. Gira le carte, una alla volta.</p>
+    <div class="quadro entra"><img src="img/finestrino.webp" alt="I due in aereo guardano fuori dal finestrino" loading="lazy"></div>
+    <div class="indizi">
+      <button class="indizio entra" type="button"><div class="giro"><div class="faccia fronte"><span class="n">i</span><small>Indizio</small></div><div class="faccia retro"><span class="em">🕑</span><p>Due ore di volo, giusto il tempo di un film.</p></div></div></button>
+      <button class="indizio entra d1" type="button"><div class="giro"><div class="faccia fronte"><span class="n">ii</span><small>Indizio</small></div><div class="faccia retro"><span class="em">🥐</span><p>A colazione cornetto. Ma lo chiamano in un altro modo.</p></div></div></button>
+      <button class="indizio entra d2" type="button"><div class="giro"><div class="faccia fronte"><span class="n">iii</span><small>Indizio</small></div><div class="faccia retro"><span class="em">✨</span><p>Una torre di ferro che di sera brilla.</p></div></div></button>
+      <button class="indizio entra d3" type="button"><div class="giro"><div class="faccia fronte"><span class="n">iv</span><small>Indizio</small></div><div class="faccia retro"><span class="em">🏰</span><p>E un castello delle fiabe, con i fuochi d’artificio.</p></div></div></button>
+    </div>
+    <p class="conta" id="conta">0 su 4</p>
+  </div>
+</section>
+
+<!-- ============ 6. BUSTA ============ -->
+<section class="capitolo busta-cap" id="busta">
+  <div class="wrap" style="text-align:center">
+    <div class="tappa entra"><b>6</b>La risposta</div>
+    <h2 class="entra d1">Hai capito?</h2>
+    <p class="testo entra d2">Se pensi di sì, apri la busta. La risposta è dentro, incartata.</p>
+    <div class="palco">
+      <button class="busta entra" id="laBusta" type="button" aria-label="Apri la busta">
+        <span class="dietro"></span><span class="biglietto"></span><span class="davanti"></span><span class="lembo"></span><span class="sigillo">F</span>
+      </button>
+      <p class="busta-hint" id="bustaHint">Tocca il sigillo</p>
+      <div class="regalo" id="regalo">
+        <div class="foglio">
+          <div class="sotto">
+            <svg class="torre" viewBox="0 0 64 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M32 4v10M27 14h10l3 22H24zM24 36h16M22 44h20l6 22H16zM16 66h32M14 66 6 92h14c2-10 7-16 12-16s10 6 12 16h14L50 66"/><path d="M27 22h10M26 29h12M20 54h24"/></svg>
+            <div class="sopra">Si va a</div>
+            <h3>Parigi</h3>
+            <div class="e">e poi</div>
+            <h4>Disneyland</h4>
+            <div class="date">3 → 7 marzo 2027</div>
+          </div>
+          <canvas id="gratta" aria-label="Carta regalo da grattare"></canvas>
+        </div>
+        <p class="hint" id="grattaHint">Scarta la carta col dito</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOPO ============ -->
+<div class="dopo" id="dopo">
+  <div class="notte">
+    <section class="capitolo" id="parigi">
+      <div class="wrap">
+        <div class="tappa entra"><b>7</b>Parigi</div>
+        <h2 class="entra d1">La torre l’hai indovinata.</h2>
+        <p class="testo entra d2">Passeggiate senza meta, una crêpe per strada e la Tour Eiffel che si accende all’ora giusta. Le foto le facciamo tutte, giuro.</p>
+        <div class="quadro entra d3"><img src="img/s5.webp" alt="Federica e Pasquale davanti alla Tour Eiffel" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="capitolo" id="castello">
+      <div class="wrap">
+        <div class="tappa entra"><b>8</b>Il castello</div>
+        <h2 class="entra d1">E poi un giorno da bambini.</h2>
+        <p class="testo entra d2">Disneyland: giostre, cerchietto in testa, churros e i fuochi sul castello la sera. Il palloncino lo tengo io.</p>
+        <div class="quadro entra d3"><img src="img/s6.webp" alt="I due davanti al castello con i fuochi d’artificio" loading="lazy"></div>
+        <div class="programma">
+          <div class="giorno entra"><div class="g"><b>3</b><small>mer</small></div><p>Napoli → Parigi. Valigie in albergo e primo giro.</p></div>
+          <div class="giorno entra"><div class="g"><b>4</b><small>gio</small></div><p>Parigi a piedi, e la sera la torre.</p></div>
+          <div class="giorno entra"><div class="g"><b>5</b><small>ven</small></div><p>Ancora Parigi, con calma.</p></div>
+          <div class="giorno entra"><div class="g"><b>6</b><small>sab</small></div><p>Disneyland, dall’apertura ai fuochi.</p></div>
+          <div class="giorno entra"><div class="g"><b>7</b><small>dom</small></div><p>Si torna a casa, con qualche souvenir di troppo.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="finale">
+      <div class="wrap">
+        <h2 class="entra">Buon compleanno, amore.</h2>
+        <p class="testo entra d1" style="color:#cfcbe6;font-size:18px;margin-top:16px">Oggi non ci sono, ma a marzo sì, tutti e cinque i giorni. Mancano:</p>
+        <div class="conto entra d2"><div><b id="cGiorni">0</b><small>giorni</small></div><div><b id="cOre">0</b><small>ore</small></div><div><b id="cMin">0</b><small>minuti</small></div></div>
+        <div class="firma entra d3" id="firma">Pasquale</div>
+        <div class="personaggi entra"><img src="img/personaggi.webp" alt="Federica e Pasquale" loading="lazy"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<canvas id="coriandoli" aria-hidden="true"></canvas>
+
+<script>
+// ---- impostazioni ----
+const FIRMA = "Pasquale";
+const PARTENZA = new Date("2027-03-03T06:00:00+01:00");
+const KM = 10046; // Sharm el Sheikh – Rio de Janeiro
+
+const ridotto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.getElementById("firma").textContent = FIRMA;
+
+// ---- stelle in copertina ----
+(() => {
+  const c = document.getElementById("stelle"), x = c.getContext("2d");
+  let s = [], w, h;
+  const dim = () => {
+    const d = devicePixelRatio || 1;
+    w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
+    s = Array.from({length: Math.round(w * h / 2600)}, () => ({x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + .3, f: Math.random() * 6.28, v: Math.random() * .02 + .005}));
+  };
+  const giro = () => {
+    x.clearRect(0, 0, w, h);
+    for (const p of s) { p.f += p.v; x.globalAlpha = .35 + .65 * Math.abs(Math.sin(p.f)); x.fillStyle = "#fff"; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.28); x.fill(); }
+    if (!ridotto) requestAnimationFrame(giro);
+  };
+  dim(); giro(); addEventListener("resize", dim);
+})();
+
+// ---- comparse ----
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); } }), {threshold: .18});
+const osserva = r => r.querySelectorAll(".entra").forEach(el => io.observe(el));
+osserva(document);
+
+// ---- contatore km ----
+(() => {
+  const el = document.getElementById("km"); let fatto = false;
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || fatto) return; fatto = true;
+    const t0 = performance.now();
+    const passo = t => { const p = Math.min(1, (t - t0) / 1800), q = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(KM * q).toLocaleString("it-IT"); if (p < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  }, {threshold: 1}).observe(el);
+})();
+
+// ---- tabellone che gira ----
+const tab = [...document.querySelectorAll("#tabellone i")];
+const LETTERE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+let tabFermo = false;
+function giraTabellone(fine, cb) {
+  tab.forEach((el, i) => {
+    let n = 0; const max = 10 + i * 6;
+    const t = setInterval(() => {
+      el.textContent = n >= max ? fine[i] : LETTERE[Math.random() * 26 | 0];
+      if (n++ >= max) { clearInterval(t); if (i === tab.length - 1 && cb) cb(); }
+    }, 55);
+  });
+}
+(() => {
+  let visto = false;
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || visto) return; visto = true;
+    const ciclo = () => { if (!tabFermo) giraTabellone("???", () => setTimeout(ciclo, 2600)); };
+    ciclo();
+  }, {threshold: .6}).observe(document.querySelector(".imbarco"));
+})();
+
+// ---- volo legato allo scorrimento ----
+(() => {
+  const sez = document.getElementById("volo"), rotta = document.getElementById("rotta"), fatta = document.getElementById("rottaFatta");
+  const aereo = document.getElementById("aereo"), testo = document.getElementById("voloTesto");
+  const L = rotta.getTotalLength();
+  fatta.style.strokeDasharray = L; fatta.style.strokeDashoffset = L;
+  const frasi = [[0, "Allaccia la cintura e continua a scendere."], [.25, "Decollo. Il Vesuvio si fa piccolo."], [.55, "Sopra le nuvole, direzione nord."], [.85, "Quasi arrivati. Ma dove?"]];
+  let ultima = "";
+  const aggiorna = () => {
+    const r = sez.getBoundingClientRect(), tot = sez.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / tot));
+    const d = L * p, a = rotta.getPointAtLength(d), b = rotta.getPointAtLength(Math.min(L, d + 1));
+    const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90;
+    aereo.setAttribute("transform", `translate(${a.x} ${a.y}) rotate(${ang})`);
+    fatta.style.strokeDashoffset = L - d;
+    let f = frasi[0][1]; for (const [s, t] of frasi) if (p >= s) f = t;
+    if (f !== ultima) { ultima = f; testo.style.opacity = 0; setTimeout(() => { testo.textContent = f; testo.style.opacity = 1; }, 200); }
+  };
+  addEventListener("scroll", () => requestAnimationFrame(aggiorna), {passive: true}); aggiorna();
+})();
+
+// ---- indizi ----
+(() => {
+  const carte = [...document.querySelectorAll(".indizio")], conta = document.getElementById("conta");
+  const testi = ["0 su 4", "Uno. Già hai un sospetto?", "Due. Ci stai arrivando.", "Tre. Ormai è facile.", "Quattro su quattro. Scendi e apri la busta."];
+  carte.forEach(c => c.addEventListener("click", () => {
+    c.classList.toggle("aperto");
+    conta.textContent = testi[carte.filter(x => x.classList.contains("aperto")).length];
+  }));
+})();
+
+// ---- busta e carta regalo ----
+const busta = document.getElementById("laBusta"), regalo = document.getElementById("regalo"), hintB = document.getElementById("bustaHint");
+busta.addEventListener("click", () => {
+  if (busta.classList.contains("aperta")) return;
+  busta.classList.add("aperta"); hintB.style.opacity = 0;
+  setTimeout(() => { busta.classList.add("fuori"); hintB.style.display = "none"; regalo.classList.add("su"); preparaCarta(); }, 1500);
+});
+
+function preparaCarta() {
+  const c = document.getElementById("gratta"), x = c.getContext("2d"), d = devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.clientHeight; c.width = w * d; c.height = h * d; x.scale(d, d);
+  // carta regalo: righe rosa, puntini oro, cuori
+  x.fillStyle = "#e9a2ab"; x.fillRect(0, 0, w, h);
+  x.save(); x.translate(w / 2, h / 2); x.rotate(-Math.PI / 5);
+  for (let i = -h * 1.5; i < h * 1.5; i += 34) { x.fillStyle = "#f3c2c8"; x.fillRect(-w * 1.5, i, w * 3, 14); }
+  x.restore();
+  x.fillStyle = "#fff6ec";
+  for (let yy = 18; yy < h; yy += 46) for (let xx = (yy / 46 % 2) * 23 + 12; xx < w; xx += 46) cuore(x, xx, yy, 7);
+  // nastro
+  x.fillStyle = "#b8323f"; x.fillRect(w / 2 - 14, 0, 28, h); x.fillRect(0, h / 2 - 14, w, 28);
+  x.fillStyle = "#d65c6b"; x.beginPath(); x.ellipse(w / 2 - 26, h / 2 - 8, 26, 14, -.5, 0, 6.28); x.ellipse(w / 2 + 26, h / 2 - 8, 26, 14, .5, 0, 6.28); x.fill();
+  x.fillStyle = "#a8283a"; x.beginPath(); x.arc(w / 2, h / 2, 12, 0, 6.28); x.fill();
+  x.fillStyle = "#fff"; x.font = "600 18px Fraunces, serif"; x.textAlign = "center"; x.fillText("per Federica", w / 2, h - 34);
+
+  x.globalCompositeOperation = "destination-out"; x.lineCap = "round"; x.lineJoin = "round"; x.lineWidth = 46;
+  let giu = false, ult = null, fatto = false, mosse = 0;
+  const pt = e => { const r = c.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+  c.addEventListener("pointerdown", e => { giu = true; ult = pt(e); c.setPointerCapture(e.pointerId); gratta(ult, ult); });
+  c.addEventListener("pointermove", e => { if (!giu) return; const p = pt(e); gratta(ult, p); ult = p; });
+  addEventListener("pointerup", () => { if (giu) controlla(); giu = false; });
+  function gratta(a, b) {
+    x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
+    document.getElementById("grattaHint").style.opacity = 0;
+    if (++mosse % 8 === 0) controlla();
+  }
+  function controlla() {
+    if (fatto) return;
+    const dati = x.getImageData(0, 0, c.width, c.height).data; let vuoti = 0, tot = 0;
+    for (let i = 3; i < dati.length; i += 4 * 40) { tot++; if (dati[i] < 30) vuoti++; }
+    if (vuoti / tot > .4) { fatto = true; svela(); }
+  }
+}
+function cuore(x, cx, cy, s) {
+  x.beginPath(); x.moveTo(cx, cy + s * .9);
+  x.bezierCurveTo(cx - s * 1.6, cy - s * .2, cx - s * .6, cy - s * 1.3, cx, cy - s * .4);
+  x.bezierCurveTo(cx + s * .6, cy - s * 1.3, cx + s * 1.6, cy - s * .2, cx, cy + s * .9); x.fill();
+}
+
+function svela() {
+  document.getElementById("gratta").classList.add("via");
+  tabFermo = true;
+  setTimeout(() => { giraTabellone("CDG"); document.getElementById("cittaArrivo").textContent = "Parigi"; }, 300);
+  const arrivo = document.getElementById("arrivo");
+  arrivo.innerHTML = '<circle r="22" fill="#e9a2ab"/><text x="0" y="6" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" fill="#fff">CDG</text><text class="etichetta" x="0" y="-30" text-anchor="middle">PARIGI</text>';
+  coriandoli();
+  const dopo = document.getElementById("dopo"); dopo.classList.add("su"); osserva(dopo);
+  setTimeout(() => document.getElementById("parigi").scrollIntoView({behavior: ridotto ? "auto" : "smooth"}), 3200);
+}
+
+// ---- coriandoli ----
+function coriandoli() {
+  if (ridotto) return;
+  const c = document.getElementById("coriandoli"), x = c.getContext("2d"), d = devicePixelRatio || 1;
+  c.width = innerWidth * d; c.height = innerHeight * d; x.scale(d, d);
+  const col = ["#e9a2ab", "#d9a441", "#fff6ec", "#7f86b8", "#d65c6b"];
+  const p = Array.from({length: 170}, () => ({x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .55, vx: (Math.random() - .5) * 13, vy: -Math.random() * 15 - 6, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, w: Math.random() * 7 + 5, h: Math.random() * 4 + 3, c: col[Math.random() * col.length | 0]}));
+  const t0 = performance.now();
+  const giro = t => {
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    for (const q of p) { q.vy += .32; q.vx *= .99; q.x += q.vx; q.y += q.vy; q.r += q.vr; x.save(); x.translate(q.x, q.y); x.rotate(q.r); x.fillStyle = q.c; x.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); x.restore(); }
+    if (t - t0 < 4500) requestAnimationFrame(giro); else x.clearRect(0, 0, innerWidth, innerHeight);
+  };
+  requestAnimationFrame(giro);
+}
+
+// ---- conto alla rovescia ----
+(() => {
+  const g = document.getElementById("cGiorni"), o = document.getElementById("cOre"), m = document.getElementById("cMin");
+  const tic = () => {
+    let s = Math.max(0, (PARTENZA - Date.now()) / 1000);
+    g.textContent = Math.floor(s / 86400); o.textContent = Math.floor(s % 86400 / 3600); m.textContent = Math.floor(s % 3600 / 60);
+  };
+  tic(); setInterval(tic, 20000);
+})();
+</script>
+</body>
+</html>
