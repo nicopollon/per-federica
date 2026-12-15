@@ -178,8 +178,15 @@ section{position:relative}
 .didas h2{font-size:clamp(60px,18vw,110px);font-style:italic;font-weight:400;text-shadow:0 4px 30px rgba(0,0,0,.5);letter-spacing:.01em}
 .didas h2 span{display:inline-block;opacity:0;transform:translateY(24px) scale(.9);filter:blur(6px);transition:all .7s cubic-bezier(.2,.9,.3,1.2)}
 .scena.su .didas h2 span{opacity:1;transform:none;filter:none}
-.didas p{font-family:Fraunces,serif;font-style:italic;font-size:20px;line-height:1.5;margin-top:12px;opacity:0;transform:translateY(10px);transition:all 1s 1.6s;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.didas p{font-family:Fraunces,serif;font-style:italic;font-size:20px;line-height:1.5;margin-top:12px;opacity:0;transform:translateY(10px);transition:all 1s 1.6s;text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 16px rgba(0,0,0,.8)}
 .scena.su .didas p{opacity:1;transform:none}
+#scenaParigi{background:linear-gradient(#010516,#010b22 30%,#05184a 60%,#0d1722 90%,#0a0b0d)}
+#scenaCastello{background:linear-gradient(#010419,#02072f 30%,#110c43 60%,#341c29 90%,#10071c)}
+@media (min-aspect-ratio:2/3){
+  .scena svg,.volo svg.cielo{left:50%;width:min(100%,64vh);transform:translateX(-50%);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+  .volo .fisso::before{content:"";position:absolute;inset:-80px;background:url(img/volo-sfondo.webp) center/cover;filter:blur(48px) saturate(1.15);opacity:.85}
+}
 #fuochi{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .continua{position:absolute;left:50%;bottom:max(36px,env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--crema);color:var(--inchiostro);font:600 16px Inter,sans-serif;opacity:0;pointer-events:none;transition:all .6s;cursor:pointer}
 .continua.su{opacity:1;transform:translate(-50%,0);pointer-events:auto}
