@@ -125,22 +125,31 @@ section{position:relative}
 
 /* busta */
 .capitolo.busta-cap{padding-bottom:120px}
-.palco{margin-top:36px;display:flex;flex-direction:column;align-items:center}
-.busta{position:relative;width:min(340px,86vw);aspect-ratio:1.45/1;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;background:none;transition:transform .3s}
+.palco{margin-top:36px;display:flex;flex-direction:column;align-items:center;transition:padding .7s cubic-bezier(.3,.8,.3,1)}
+.palco.largo{padding-top:150px}
+.busta{position:relative;width:min(340px,86vw);aspect-ratio:340/235;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;background:none;perspective:900px;transition:transform .3s,opacity .5s;filter:drop-shadow(0 22px 30px rgba(120,60,50,.22))}
 .busta:not(.aperta):hover{transform:translateY(-3px) rotate(-1deg)}
-.busta .dietro{position:absolute;inset:0;background:#e7b9a3;border-radius:10px}
-.busta .davanti{position:absolute;inset:0;border-radius:10px;z-index:3;
-  background:linear-gradient(to top right,#f1cbb7 49.6%,transparent 50%) left bottom/50% 100% no-repeat,linear-gradient(to top left,#f1cbb7 49.6%,transparent 50%) right bottom/50% 100% no-repeat,linear-gradient(#edc3ae,#edc3ae) bottom/100% 52% no-repeat}
-.busta .lembo{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:top;transition:transform .7s cubic-bezier(.5,0,.3,1),z-index 0s .35s;background:linear-gradient(to bottom,#e9b49c,#e3a88f);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0}
+.busta > *{position:absolute}
+.busta .interno{inset:0;border-radius:12px;background:linear-gradient(#c98b74,#dca48c 45%)}
+.busta .biglietto{left:7%;right:7%;top:7%;height:86%;z-index:2;border-radius:6px;background:#fffaf2;box-shadow:0 -2px 10px rgba(90,40,30,.12);display:flex;flex-direction:column;align-items:center;padding-top:12px;transition:transform 1s cubic-bezier(.3,1.15,.4,1) .55s}
+.biglietto .b1{font-family:Caveat,cursive;font-size:30px;line-height:1;color:var(--inchiostro)}
+.biglietto .b2{font-family:Caveat,cursive;font-size:34px;line-height:1.05;color:#b8323f}
+.biglietto .b3{margin-top:4px;width:18px;height:18px;fill:#e9566a}
+.busta.aperta .biglietto{transform:translateY(-52%)}
+.busta .tasca{inset:0;width:100%;height:100%;z-index:3}
+.busta .lembo{left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.5,0,.25,1),z-index 0s .4s}
+.busta .lembo svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.busta .lembo .fodera{transform:rotateX(180deg)}
+.busta .lembo .fuori{filter:drop-shadow(0 3px 2px rgba(120,55,40,.22))}
 .busta.aperta .lembo{transform:rotateX(180deg);z-index:1}
-.busta .sigillo{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:5;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d65c6b,#a8283a);box-shadow:0 4px 10px rgba(120,20,30,.35),inset 0 -3px 6px rgba(0,0,0,.25);display:grid;place-items:center;color:#ffd9dd;font-family:Fraunces,serif;font-style:italic;font-size:26px;transition:opacity .3s}
+.busta .sigillo{left:50%;top:54.5%;width:60px;height:60px;transform:translate(-50%,-50%);z-index:5;transition:transform .45s cubic-bezier(.4,0,.6,1),opacity .45s}
+.busta .sigillo svg{width:100%;height:100%;filter:drop-shadow(0 3px 4px rgba(110,20,30,.4))}
 .busta:not(.aperta) .sigillo{animation:batte 2.2s infinite}
 @keyframes batte{0%,70%,100%{transform:translate(-50%,-50%) scale(1)}80%{transform:translate(-50%,-50%) scale(1.1)}90%{transform:translate(-50%,-50%) scale(.97)}}
-.busta.aperta .sigillo{opacity:0}
-.busta .biglietto{position:absolute;left:6%;right:6%;top:8%;height:84%;z-index:2;background:var(--carta);border-radius:8px;transition:transform .9s cubic-bezier(.3,1.2,.4,1) .45s;box-shadow:0 6px 16px rgba(0,0,0,.12)}
-.busta.aperta .biglietto{transform:translateY(-58%)}
+.busta.aperta .sigillo{transform:translate(-50%,-30%) scale(1.25) rotate(14deg);opacity:0}
+.busta.via{opacity:0;transform:translateY(24px) scale(.94)}
 .busta.fuori{display:none}
-.busta-hint{margin-top:22px;font-family:Caveat,cursive;font-size:26px;color:var(--grigio)}
+.busta-hint{margin-top:22px;font-family:Caveat,cursive;font-size:26px;color:var(--grigio);transition:opacity .3s}
 
 .regalo{display:none;width:min(380px,90vw);margin-top:8px}
 .regalo.su{display:block;animation:sale .8s cubic-bezier(.3,1.3,.4,1)}
@@ -309,7 +318,20 @@ section{position:relative}
     <p class="versi entra d2"><span class="v">Se hai capito dove, apri la busta:</span><span class="v">la risposta è incartata, vediamo se è giusta.</span></p>
     <div class="palco">
       <button class="busta entra" id="laBusta" type="button" aria-label="Apri la busta">
-        <span class="dietro"></span><span class="biglietto"></span><span class="davanti"></span><span class="lembo"></span><span class="sigillo">F</span>
+        <span class="interno"></span>
+        <span class="biglietto"><span class="b1">Per te,</span><span class="b2">amore mio</span><svg class="b3" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+        <svg class="tasca" viewBox="0 0 340 235" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="gTasca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d3c1"/><stop offset="1" stop-color="#eec3ad"/></linearGradient>
+          <linearGradient id="gFondo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1cab6"/><stop offset="1" stop-color="#e9b9a1"/></linearGradient></defs>
+          <path d="M0 26 L150 127 Q170 140 190 127 L340 26 V223 Q340 235 328 235 H12 Q0 235 0 223 Z" fill="url(#gTasca)"/>
+          <path d="M4 233 L152 128 Q170 116 188 128 L336 233 Z" fill="url(#gFondo)"/>
+          <path d="M4 233 L152 128 Q170 116 188 128 L336 233" fill="none" stroke="#c98d74" stroke-opacity=".35" stroke-width="1.5"/>
+        </svg>
+        <span class="lembo">
+          <svg class="fuori" viewBox="0 0 340 141" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gLembo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c6b0"/><stop offset="1" stop-color="#e6b098"/></linearGradient></defs><path d="M0 12 Q0 0 12 0 H328 Q340 0 340 12 V30 L192 127 Q170 142 148 127 L0 30 Z" fill="url(#gLembo)"/></svg>
+          <svg class="fodera" viewBox="0 0 340 141" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="pCuori" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#f6d3d6"/><path d="M13 17.5c-4-3-6-5-6-7.2A3 3 0 0 1 13 9a3 3 0 0 1 6 1.3c0 2.2-2 4.2-6 7.2Z" fill="#eaa9b1"/></pattern></defs><path d="M0 129 Q0 141 12 141 H328 Q340 141 340 129 V111 L192 14 Q170 -1 148 14 L0 111 Z" fill="url(#pCuori)"/></svg>
+        </span>
+        <span class="sigillo"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="gCera" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#e06a78"/><stop offset=".6" stop-color="#b8323f"/><stop offset="1" stop-color="#8e1f2c"/></radialGradient></defs><path d="M30 3c5 0 7 2.5 11 3.5s7 3 8.5 7 4.5 6 4.5 10.5-2 6.5-2.5 10.5-2.5 7.5-6 10-5 5.5-9.5 6.5S30 57 26 56s-7-3-10.5-5S8.5 46 7 42s-4-6.5-4-11 2.5-7 3.5-11S10 13 13.5 10.5 25 3 30 3Z" fill="url(#gCera)"/><circle cx="30" cy="30" r="17" fill="none" stroke="#7d1a26" stroke-opacity=".45" stroke-width="2"/><path d="M30 39.5c-6.5-4.6-9.5-7.6-9.5-11a4.8 4.8 0 0 1 9.5-1.8 4.8 4.8 0 0 1 9.5 1.8c0 3.4-3 6.4-9.5 11Z" fill="#f7c9cf" fill-opacity=".9"/></svg></span>
       </button>
       <p class="busta-hint" id="bustaHint">Tocca il sigillo</p>
       <div class="regalo" id="regalo">
@@ -350,7 +372,7 @@ section{position:relative}
       <div class="wrap">
         <div class="tappa entra"><b>8</b>Disneyland</div>
         <h2 class="entra d1">Un giorno da bambini</h2>
-        <p class="versi entra d2"><span class="v">A Disneyland si torna bambini:</span><span class="v">le giostre, i churros, la fila e i palloncini.</span><span class="v">E la sera i fuochi sopra il castello,</span><span class="v">tu col naso all&#x27;insù, e per me è il momento più bello.</span></p>
+        <p class="versi entra d2"><span class="v">A Disneyland si torna bambini:</span><span class="v">le giostre, i churros, la fila e i palloncini.</span><span class="v">E la sera i fuochi sopra il castello,</span><span class="v">tu col naso all&#x27;insù: il momento più bello.</span></p>
         <div class="quadro entra d3"><img src="img/s6.webp" alt="Lei con la felpa di Minnie, lui con quella bianca di Topolino, davanti al castello" loading="lazy"></div>
       </div>
     </section>
@@ -467,10 +489,15 @@ function giraTabellone(fine, cb) {
 
 // busta e carta
 const busta = document.getElementById("laBusta"), regalo = document.getElementById("regalo"), hintB = document.getElementById("bustaHint");
-busta.addEventListener("click", () => {
+busta.addEventListener("click", async () => {
   if (busta.classList.contains("aperta")) return;
-  busta.classList.add("aperta"); hintB.style.opacity = 0;
-  setTimeout(() => { busta.classList.add("fuori"); hintB.style.display = "none"; regalo.classList.add("su"); preparaCarta(); }, 1500);
+  const palco = busta.parentElement;
+  palco.classList.add("largo"); busta.classList.add("aperta"); hintB.style.opacity = 0;
+  await attesa(ridotto ? 600 : 2600);
+  busta.classList.add("via");
+  await attesa(500);
+  busta.classList.add("fuori"); hintB.style.display = "none"; palco.classList.remove("largo");
+  regalo.classList.add("su"); preparaCarta();
 });
 
 function preparaCarta() {
@@ -482,9 +509,7 @@ function preparaCarta() {
   x.restore();
   x.fillStyle = "#fff6ec";
   for (let yy = 18; yy < h; yy += 46) for (let xx = (yy / 46 % 2) * 23 + 12; xx < w; xx += 46) cuore(x, xx, yy, 7);
-  x.fillStyle = "#b8323f"; x.fillRect(w / 2 - 14, 0, 28, h); x.fillRect(0, h / 2 - 14, w, 28);
-  x.fillStyle = "#d65c6b"; x.beginPath(); x.ellipse(w / 2 - 26, h / 2 - 8, 26, 14, -.5, 0, 6.28); x.ellipse(w / 2 + 26, h / 2 - 8, 26, 14, .5, 0, 6.28); x.fill();
-  x.fillStyle = "#a8283a"; x.beginPath(); x.arc(w / 2, h / 2, 12, 0, 6.28); x.fill();
+  nastro(x, w, h); fiocco(x, w / 2, h / 2);
   x.fillStyle = "#fff"; x.font = "italic 400 20px Fraunces, serif"; x.textAlign = "center"; x.fillText("per Federica", w / 2, h - 34);
 
   x.globalCompositeOperation = "destination-out"; x.lineCap = "round"; x.lineJoin = "round"; x.lineWidth = 46;
@@ -504,6 +529,34 @@ function preparaCarta() {
     for (let i = 3; i < dati.length; i += 4 * 40) { tot++; if (dati[i] < 30) vuoti++; }
     if (vuoti / tot > .4) { fatto = true; svela(); }
   }
+}
+function nastro(x, w, h) {
+  const v = x.createLinearGradient(w / 2 - 16, 0, w / 2 + 16, 0), o = x.createLinearGradient(0, h / 2 - 16, 0, h / 2 + 16);
+  for (const g of [v, o]) { g.addColorStop(0, "#9c2232"); g.addColorStop(.3, "#c93a4a"); g.addColorStop(.55, "#d9525f"); g.addColorStop(1, "#9c2232"); }
+  x.fillStyle = v; x.fillRect(w / 2 - 16, 0, 32, h);
+  x.fillStyle = o; x.fillRect(0, h / 2 - 16, w, 32);
+}
+function fiocco(x, cx, cy) {
+  x.save(); x.translate(cx, cy);
+  x.shadowColor = "rgba(80,10,20,.35)"; x.shadowBlur = 10; x.shadowOffsetY = 4;
+  for (const sx of [-1, 1]) {
+    x.save(); x.scale(sx, 1);
+    const gc = x.createLinearGradient(0, 4, -20, 70); gc.addColorStop(0, "#b52c3c"); gc.addColorStop(1, "#8e1f2c");
+    x.fillStyle = gc; x.beginPath(); x.moveTo(-4, 6); x.lineTo(-30, 66); x.lineTo(-20, 58); x.lineTo(-12, 70); x.lineTo(8, 10); x.closePath(); x.fill();
+    const g = x.createLinearGradient(-70, -40, 0, 10); g.addColorStop(0, "#e0606d"); g.addColorStop(.5, "#c93a4a"); g.addColorStop(1, "#a62737");
+    x.fillStyle = g; x.beginPath(); x.moveTo(0, 0);
+    x.bezierCurveTo(-18, -44, -78, -46, -70, -8); x.bezierCurveTo(-64, 18, -24, 14, 0, 0); x.fill();
+    x.shadowColor = "transparent";
+    x.fillStyle = "rgba(90,10,22,.38)"; x.beginPath(); x.moveTo(-10, -3);
+    x.bezierCurveTo(-24, -28, -56, -30, -54, -10); x.bezierCurveTo(-50, 4, -26, 4, -10, -3); x.fill();
+    x.fillStyle = "rgba(255,220,225,.35)"; x.beginPath(); x.moveTo(-14, -16);
+    x.bezierCurveTo(-26, -36, -54, -38, -62, -24); x.bezierCurveTo(-48, -32, -28, -30, -14, -16); x.fill();
+    x.restore();
+    x.shadowColor = "rgba(80,10,20,.35)";
+  }
+  const k = x.createLinearGradient(0, -14, 0, 14); k.addColorStop(0, "#d9525f"); k.addColorStop(1, "#9c2232");
+  x.fillStyle = k; x.beginPath(); x.roundRect(-13, -14, 26, 28, 9); x.fill();
+  x.restore();
 }
 function cuore(x, cx, cy, s) {
   x.beginPath(); x.moveTo(cx, cy + s * .9);
@@ -536,7 +589,7 @@ const fuochi = (() => {
   const col = ["#ffd27a", "#ff8fa3", "#9fd3ff", "#c7a6ff", "#ffffff", "#7fffd4"];
   const dim = () => { const d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; x.setTransform(d, 0, 0, d, 0, 0); };
   const scoppio = () => {
-    const cx = innerWidth * (.15 + Math.random() * .7), cy = innerHeight * (.12 + Math.random() * .3), co = col[Math.random() * col.length | 0], n = 60 + Math.random() * 40 | 0;
+    const cx = innerWidth * (.15 + Math.random() * .7), cy = innerHeight * (.3 + Math.random() * .22), co = col[Math.random() * col.length | 0], n = 60 + Math.random() * 40 | 0;
     for (let i = 0; i < n; i++) { const a = i / n * 6.28, v = 2 + Math.random() * 3.2; pp.push({x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, v: 1, c: co}); }
   };
   const giro = t => {
